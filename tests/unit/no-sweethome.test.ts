@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { GEEPEE } from '@/content/geepee';
-import { buildNav } from '@/content/nav';
+import { SITE_NAV } from '@/content/site-nav';
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -26,10 +26,8 @@ describe('content rules', () => {
   });
 
   it('puts the GeePee partnership in the main navigation', () => {
-    const nav = buildNav({ categories: [], divisions: [], journalCategories: [], geepeeLive: false });
-    const g = nav.find((n) => n.href === GEEPEE.hub);
-    expect(g?.label).toBe('GeePee Partnership');
-    expect(g?.children?.map((c) => c.href)).toContain('/catalogue/water-storage-tanks');
-    expect(JSON.stringify(nav)).not.toMatch(/sweet/i);
+    const g = SITE_NAV.find(([href]) => href === GEEPEE.hub);
+    expect(g?.[2]).toBe('GeePee');
+    expect(JSON.stringify(SITE_NAV)).not.toMatch(/sweet/i);
   });
 });

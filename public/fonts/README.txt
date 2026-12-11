@@ -19,3 +19,10 @@ To switch a family on, buy a web licence, then copy the web-font files into this
 Weight words understood: Light, Regular, Book, Medium, Semibold, Bold, Extrabold, Ultrabold, Heavy, Black
 (add "Italic" at the end for italics, e.g. Gotham-BookItalic.woff2). The stylesheet at /fonts/faces.css lists
 whatever is in this folder, so nothing needs restarting or rebuilding. Check the file formats your licence allows.
+
+PUBLIC SITE FONT (bundled)
+
+The public pages (December 2026 design) use Outfit, by Rodrigo Fuenzalida, bundled here as
+outfit-400-500.ttf and outfit-600-800.ttf and loaded from src/app/(site)/site.css. Outfit is released under
+the SIL Open Font License 1.1 (https://openfontlicense.org), which allows bundling and web use. The admin
+console and portal keep the families described above.

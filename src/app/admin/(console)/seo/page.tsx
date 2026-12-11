@@ -10,7 +10,7 @@ import { PhotoPicker } from '@/components/PhotoPicker';
 import { saveSeoAction, saveSeoSettingsAction } from './actions';
 
 export const metadata = { title: 'SEO and sharing' };
-const PAGES = ['/', '/chris-iyoha', '/leadership', '/divisions', '/opportunities', '/journal', '/media-centre', '/partnerships/geepee-tanks', '/request', '/contact', '/catalogue'];
+const PAGES = ['/', '/about', '/divisions', '/builda', '/geepee', '/leadership', '/chris-iyoha', '/catalogue', '/toolkit', '/journal', '/media', '/faq', '/quote', '/contact', '/opportunities', '/media-centre', '/partnerships/geepee-tanks', '/request'];
 
 export default async function SeoAdmin() {
   await requireStaff('seo.manage');

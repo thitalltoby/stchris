@@ -6,7 +6,7 @@ import { actionStaff } from '@/server/rbac';
 import { saveExecutive, saveTimelineEntry, deleteTimelineEntry } from '@/server/site-content';
 import { slugify } from '@/lib/format';
 
-function refresh() { for (const p of ['/chris-iyoha', '/leadership', '/partnerships/geepee-tanks', '/admin/profile']) revalidatePath(p); }
+function refresh() { for (const p of ['/chris-iyoha', '/leadership', '/partnerships/geepee-tanks', '/geepee', '/admin/profile']) revalidatePath(p); }
 
 export async function saveExecutiveAction(_: FormState, fd: FormData): Promise<FormState> {
   return runAction(async () => {

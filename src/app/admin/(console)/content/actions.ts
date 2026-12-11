@@ -8,7 +8,7 @@ import { saveFaq, deleteFaq } from '@/server/content';
 export async function saveFaqAction(_: FormState, fd: FormData): Promise<FormState> {
   return runAction(async () => {
     const user = await actionStaff('content.manage');
-    await saveFaq(user, str(fd, 'id') || null, { question: str(fd, 'question'), answer: str(fd, 'answer'), sortOrder: Number(str(fd, 'sortOrder') || 0), visible: bool(fd, 'visible') });
+    await saveFaq(user, str(fd, 'id') || null, { category: str(fd, 'category'), question: str(fd, 'question'), answer: str(fd, 'answer'), sortOrder: Number(str(fd, 'sortOrder') || 0), visible: bool(fd, 'visible') });
     revalidatePath('/contact'); revalidatePath('/admin/content');
     return 'Saved.';
   });

@@ -13,13 +13,13 @@ export interface SeedCategory {
 
 export const CATEGORIES: SeedCategory[] = [
   {
-    slug: 'building-materials', name: 'Building materials and construction supplies', groupLabel: 'Building & plumbing', sortOrder: 1, imageKey: 'site-rebar',
+    slug: 'building-materials', name: 'Building materials and construction supplies', groupLabel: 'Building & plumbing', sortOrder: 1, imageKey: 'site-workers-rebar',
     summary: 'General building materials, construction accessories and related supplies for residential, commercial and industrial work.',
     description: 'Supplies that support residential, commercial and industrial construction, renovation and property development, for contractors, retailers, developers and individual customers.\n\nTell us what the job needs. If a line is not listed here, add it to your project list in your own words and we will source it.',
     range: ['General building materials', 'Construction accessories', 'Selected architectural and finishing materials', 'Other construction-related supplies'],
   },
   {
-    slug: 'water-storage-tanks', name: 'Water storage tanks', groupLabel: 'Building & plumbing', sortOrder: 2, imageKey: 'tank-black-1',
+    slug: 'water-storage-tanks', name: 'Water storage tanks', groupLabel: 'Building & plumbing', sortOrder: 2, imageKey: 'geepee-tank-black',
     summary: "GeePee water storage tanks, supplied by St. Chris Global, major distributor and strategic partner of GeePee Water Tanks.",
     description: "St. Chris Global is a major distributor and strategic partner of GeePee Water Tanks, Africa's No. 1 Water Tank Manufacturer. Tell us the capacity you need and where it will be used, and we confirm the available sizes, price and delivery in a written quotation. Dealers, contractors and developers can also ask about bulk and project supply.",
     range: ['Water storage tanks'],
@@ -43,37 +43,37 @@ export const CATEGORIES: SeedCategory[] = [
     range: ['Electric water heaters'],
   },
   {
-    slug: 'sanitary-ware', name: 'Sanitary ware: toilets, basins and vanities', groupLabel: 'Bathroom & kitchen', sortOrder: 6, imageKey: 'bathroom-stone',
+    slug: 'sanitary-ware', name: 'Sanitary ware: toilets, basins and vanities', groupLabel: 'Bathroom & kitchen', sortOrder: 6, imageKey: 'bathroom-backlit-mirror',
     summary: 'Water closets, wash basins and bathroom vanities that combine function, durability and contemporary design.',
     description: 'Bathroom products and sanitary ware for homeowners, interior designers, contractors, hospitality businesses and property developers.',
     range: ['Water closets and toilet systems', 'Wash basins and bathroom sinks', 'Bathroom vanities and cabinets'],
   },
   {
-    slug: 'baths-and-showers', name: 'Baths, shower enclosures and shower systems', groupLabel: 'Bathroom & kitchen', sortOrder: 7, imageKey: 'shower-gold',
+    slug: 'baths-and-showers', name: 'Baths, shower enclosures and shower systems', groupLabel: 'Bathroom & kitchen', sortOrder: 7, imageKey: 'showroom-bath-vanity',
     summary: 'Bathtubs, shower enclosures, shower systems and finishing products.',
     description: 'Solutions for modern bathrooms, from a single renovation to a full development.',
     range: ['Bathtubs and shower enclosures', 'Shower systems and accessories', 'Shower mixers', 'Bathroom fittings and finishing products'],
   },
   {
-    slug: 'taps-and-mixers', name: 'Bathroom taps and mixers', groupLabel: 'Bathroom & kitchen', sortOrder: 8, imageKey: 'basin-mixer',
+    slug: 'taps-and-mixers', name: 'Bathroom taps and mixers', groupLabel: 'Bathroom & kitchen', sortOrder: 8, imageKey: 'basin-mixer-chrome',
     summary: 'Bathroom taps and faucets.',
     description: 'Taps and faucets for bathrooms. Add the finish and quantity you need to your project list.',
     range: ['Bathroom taps and faucets'],
   },
   {
-    slug: 'kitchen-solutions', name: 'Kitchen sinks, equipment and cookware', groupLabel: 'Bathroom & kitchen', sortOrder: 9, imageKey: 'showroom',
+    slug: 'kitchen-solutions', name: 'Kitchen sinks, equipment and cookware', groupLabel: 'Bathroom & kitchen', sortOrder: 9, imageKey: 'kitchen-showroom',
     summary: 'Kitchen sinks, faucets, equipment, cookware, utensils and household utility products.',
     description: 'Practical, good-looking kitchen products for residential and commercial kitchens.',
     range: ['Kitchen sinks', 'Kitchen faucets and fittings', 'Kitchen equipment', 'Cookware and frying pans', 'Cooking pots and utensils', 'Kitchen accessories', 'Household utility products'],
   },
   {
-    slug: 'tiles', name: 'Ceramic and porcelain tiles', groupLabel: 'Tiles & finishing', sortOrder: 10, imageKey: 'tiles-lobby',
+    slug: 'tiles', name: 'Ceramic and porcelain tiles', groupLabel: 'Tiles & finishing', sortOrder: 10, imageKey: 'bathroom-marble-vanity',
     summary: 'Ceramic and porcelain floor and wall tiles, and decorative surfaces.',
     description: 'Tiles for property developers, interior designers, contractors and homeowners undertaking construction and renovation.',
     range: ['Ceramic tiles', 'Porcelain tiles', 'Floor and wall tiles', 'Decorative surfaces'],
   },
   {
-    slug: 'interior-finishing', name: 'Interior finishing and architectural accessories', groupLabel: 'Tiles & finishing', sortOrder: 11, imageKey: 'bedroom-interior',
+    slug: 'interior-finishing', name: 'Interior finishing and architectural accessories', groupLabel: 'Tiles & finishing', sortOrder: 11, imageKey: 'vanity-gold-taps',
     summary: 'Interior finishing materials and selected architectural accessories.',
     description: 'Finishing materials that complete a space, for developers, designers and contractors.',
     range: ['Interior finishing materials', 'Selected architectural accessories'],
@@ -235,15 +235,32 @@ export const SERVICES: SeedService[] = [
   },
 ];
 
-export const FAQS = [
-  { question: 'Is sending a project list an order?', answer: 'No. A project list asks us for a quotation. It is not an order, an accepted quotation or a commitment by either side. Price, availability and delivery come to you in a written quotation, which you can accept or decline.' },
-  { question: 'Why are there no prices on the catalogue?', answer: 'Price and availability depend on quantity, size, brand and delivery, so we confirm them in your quotation rather than publish a number that may not apply to your job.' },
-  { question: 'Do I need an account?', answer: 'No. You can build a list and send it without one. An account keeps your lists between visits and devices, shows the status of your requests, lets you accept or decline quotations online and lets you reorder from past requests.' },
-  { question: 'What if I cannot find an item in the catalogue?', answer: 'Add it to your project list in your own words, or use “Source something specific”. Sourcing and importation are part of what St. Chris does.' },
-  { question: 'Who do you supply?', answer: 'Individuals and homeowners, retailers and dealers, contractors, property developers, interior designers and architects, plumbing professionals, hospitality businesses and corporate or institutional buyers.' },
-  { question: 'Is St. Chris Global connected to GeePee Water Tanks?', answer: "Yes. St. Chris Global is a major distributor and strategic partner of GeePee Water Tanks, Africa's No. 1 Water Tank Manufacturer. Ask for GeePee tanks in a quotation, or contact us about dealer and project supply." },
-  { question: 'How long does a reply take?', answer: 'We aim to review every request promptly, but we have not published a fixed response time. Quote your reference number if you need to chase.' },
-];
+/** The questions in the November 2026 defaults; a database still holding exactly these moves to FAQS (prisma/seed-site-2026.ts) */
+export const LEGACY_FAQ_QUESTIONS = ['Is sending a project list an order?', 'Why are there no prices on the catalogue?', 'Do I need an account?', 'What if I cannot find an item in the catalogue?', 'Who do you supply?', 'Is St. Chris Global connected to GeePee Water Tanks?', 'How long does a reply take?'];
+
+/** FAQ defaults (2026 design). Staff edit them in Console → Content. */
+export const FAQS: { category: string; question: string; answer: string }[] = [
+  ['Ordering and quotations', 'Is a project list an order?', 'No. A project list is a request for a written quotation. It does not commit you or us. You get a reference number straight away, and nothing is final until you accept a quotation.'],
+  ['Ordering and quotations', 'Why are there no prices in the catalogue?', 'Price and availability depend on quantity, size, brand and delivery location, and they change. We quote them in writing so that what you accept is what you get.'],
+  ['Ordering and quotations', 'Do I need an account to ask for a quotation?', 'No. Add items to your project list, give your name, phone, email and delivery location, and send it. Keep the reference number to track your request. An account lets you follow requests and accept quotations online.'],
+  ['Ordering and quotations', 'Can I ask for something that is not listed?', 'Yes. Procurement and sourcing is one of our six areas of business. Describe the item in the details box and we will quote what we can source.'],
+  ['Ordering and quotations', 'How quickly will you reply?', 'We do not promise a fixed response time, because quantities and sourcing vary. If your job is urgent, call a number on the Contact page and quote your reference.'],
+  ['Ordering and quotations', 'Who do you supply?', 'Homes and interiors, contractors and developers, corporate and institutional buyers, and dealers and retailers, for single items and for project or bulk supply.'],
+  ['Ordering and quotations', 'Can I change my list after sending it?', 'Call the team, quote your reference and say what should change. We will update the quotation.'],
+  ['Products and GeePee', 'What is your relationship with GeePee?', 'St. Chris Global is a major distributor and strategic partner of GeePee Water Tanks, covering wholesale, dealer and project supply.'],
+  ['Products and GeePee', 'How do I choose a tank size?', 'Use the tank calculator in the toolkit. It multiplies people, litres per person and days of reserve, then you add an allowance for extra use. Ask for the next standard size above your figure.'],
+  ['Products and GeePee', 'How many tiles should I buy?', 'Divide the floor area by the area of one tile and add 10 percent for a straight lay or 15 percent for diagonal layouts. The tile estimator in the toolkit does this for you.'],
+  ['Products and GeePee', 'Can I see products before I buy?', 'Our head office is at Abraham Blessing Plaza, 108 Market Street, Coker, Orile-Iganmu, Lagos. Please call first so the right person is there to help you.'],
+  ['Payment and delivery', 'How do I pay?', 'Pay only to the account details written in your quotation. If anyone gives you different details, stop and call the numbers on this site to confirm.'],
+  ['Payment and delivery', 'Do you deliver?', 'Delivery is quoted in writing for your location, so you see the cost before you accept.'],
+  ['Payment and delivery', 'What about warranty and returns?', 'Warranty and return terms depend on the product and its maker. They are stated in your quotation and covered by our Terms and Conditions.'],
+  ['Builda', 'What is Builda and how are you connected?', 'Builda is a construction commerce platform for Lagos. St. Chris Global is a shareholder. Ask the team about how our trade relationships connect to it.'],
+  ['Builda', 'Can I supply through Builda?', 'Contact the St. Chris team to start the conversation about supplying or sourcing through the platform.'],
+  ['Data and the site', 'What do you do with my details?', 'We use them to prepare and follow up your quotation or reply to your message, as set out in the Privacy Policy under the Nigeria Data Protection Act 2023.'],
+  ['Data and the site', 'Where are my requests kept?', 'Project lists and messages you send go to the St. Chris team and are kept on our systems, as the Privacy Policy explains. Your light or dark choice, toolkit points, badges and planner ticks stay on your own device.'],
+  ['Data and the site', 'Do points and badges have any value?', 'No. They are for fun and have no cash value. Any trade offer is announced separately by the sales team.'],
+  ['Data and the site', 'How do I clear what the site saved on my device?', 'Open the Privacy Policy and use the Clear my data on this device button.'],
+].map(([category, question, answer]) => ({ category: category!, question: question!, answer: answer! }));
 
 export interface SeedFact { id: string; label: string; value: string; source: string; verified: boolean; home?: boolean }
 

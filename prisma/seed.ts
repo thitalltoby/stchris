@@ -7,6 +7,7 @@ import { DEFAULTS } from '../src/server/settings-defaults';
 import { JOURNAL_CATEGORIES } from '../src/content/journal';
 import { SERVICE_ROUTING, PLATFORM_SERVICES, DIVISIONS, GEEPEE_BODY, GEEPEE_SLUG, GEEPEE_TITLE } from '../src/content/seed-platform';
 import { REVISIONS, REVISION_KEY, FAQ_REVISION, revisionHash } from './seed-revisions';
+import { applySite2026 } from './seed-site-2026';
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
@@ -79,6 +80,8 @@ async function main() {
   if (owner && cat && !(await db.article.findUnique({ where: { slug: GEEPEE_SLUG } }))) {
     await db.article.create({ data: { slug: GEEPEE_SLUG, kind: 'FEATURE', title: GEEPEE_TITLE, excerpt: '[[One-paragraph summary of the partnership, written once the story is confirmed.]]', body: GEEPEE_BODY, categoryId: cat.id, authorId: owner.id, featuredImageKey: 'tank-black-5', tags: ['partnership', 'geepee-tanks'], status: 'DRAFT' } });
   }
+  // The December 2026 site design: contact details, photographs, grouped FAQ, Materials Desk articles and videos
+  await applySite2026(db, owner?.id ?? null);
   if (!prod && process.env.SEED_DEMO_USERS === 'true') {
     const pw = 'DevPassword-123';
     await upsertUser('ops@stchris.local', 'Dev Operations Admin', 'OPS_ADMIN', pw);

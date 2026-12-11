@@ -1,50 +1,65 @@
 import Link from 'next/link';
-import { PageHead, ArticleCard, R } from '@/components/editorial';
-import { Pagination, qs } from '@/components/ui';
-import { categoriesWithCounts, listPublished } from '@/server/journal';
+import { getT } from '@/server/lang';
+import { getJournalCategories, listPublished } from '@/server/journal';
+import { getSiteCompany } from '@/server/site-company';
 import { pageMetadata } from '@/server/seo';
+import { PageHead } from '@/components/site/PageHead';
+import { JournalCard } from '@/components/site/JournalCard';
 
 export const dynamic = 'force-dynamic';
-const PER = 9;
-export const generateMetadata = () => pageMetadata('/journal', { title: 'The journal', description: 'Articles by Chris Iyoha and St. Chris Global on leadership, enterprise, industry insight, partnerships and careers.' });
+const PER = 12;
+export const generateMetadata = () => pageMetadata('/journal', { title: 'Journal', description: 'Practical guides from the St. Chris Materials Desk, and notes on building, enterprise and partnership.' });
 
-export default async function JournalPage({ searchParams }: { searchParams: Promise<{ page?: string; tag?: string; q?: string }> }) {
+const href = (p: { c?: string; q?: string; page?: number }) => {
+  const s = new URLSearchParams();
+  if (p.c) s.set('c', p.c);
+  if (p.q) s.set('q', p.q);
+  if (p.page && p.page > 1) s.set('page', String(p.page));
+  const q = s.toString();
+  return q ? `/journal?${q}` : '/journal';
+};
+
+export default async function JournalPage({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; tag?: string; page?: string }> }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
-  const [cats, { items, total }] = await Promise.all([categoriesWithCounts(), listPublished({ tag: sp.tag, q: sp.q, take: PER, skip: (page - 1) * PER })]);
-  const filtered = !!(sp.tag || sp.q);
-  const lead = page === 1 && !filtered ? items[0] : undefined;
-  const grid = lead ? items.slice(1) : items;
+  const q = sp.q?.trim().slice(0, 100) || undefined;
+  const [t, cats, co] = await Promise.all([getT(), getJournalCategories(), getSiteCompany()]);
+  const cat = cats.find((c) => c.slug === sp.c);
+  const { items, total } = await listPublished({ category: cat?.slug, q, tag: sp.tag, take: PER, skip: (page - 1) * PER });
+  const pages = Math.max(1, Math.ceil(total / PER));
   return (
-    <>
-      <PageHead marker="The journal" n="01" photo="office-shelving" title={<>Ideas on leadership, enterprise <em>and partnership.</em></>} lead={<p>Written by Chris Iyoha and the St. Chris team.</p>} />
-      <section className="bg-white section-tight">
-        <div className="container-x">
-          <nav aria-label="Categories" className="flex flex-wrap gap-2 mb-6">
-            <Link href="/journal" className="chip" aria-current={!filtered ? 'true' : undefined}>All</Link>
-            {cats.filter((c) => c.count > 0).map((c) => <Link key={c.id} href={`/journal/category/${c.slug}`} className="chip">{c.name} <span className="mono text-xs ml-2 opacity-60">{c.count}</span></Link>)}
-          </nav>
-          <form action="/journal" role="search" className="flex max-w-md gap-2 mb-12">
-            <label htmlFor="jq" className="sr-only">Search the journal</label>
-            <input id="jq" name="q" defaultValue={sp.q} className="input" placeholder="Search the journal" />
-            <button className="btn btn-dark" type="submit">Search</button>
-          </form>
-          {sp.tag && <p className="mb-8 text-steel">Tagged <span className="tag">{sp.tag}</span> · <Link href="/journal">clear</Link></p>}
-
-          {total === 0 ? (
-            <div className="border-t border-line py-16 max-w-xl">
-              <p className="serif text-2xl">{filtered ? 'Nothing matches that.' : 'The first articles are on their way.'}</p>
-              <p className="mt-4 text-steel">{filtered ? 'Try another word, or browse all articles.' : 'Check back soon, or follow St. Chris on social media for new writing as it is published.'}</p>
+    <div className="np">
+      <PageHead eyebrow={t('nav_journal', 'Journal and media')} title={t('jn_h', 'Ideas on building, enterprise and partnership.')}
+        lead={t('jn_lead', `Practical guides from the Materials Desk, and company notes as they are published. ${cats.length === 8 ? 'Eight' : cats.length} categories, one place.`)}>
+        <form action="/journal" role="search">
+          {cat && <input type="hidden" name="c" value={cat.slug} />}
+          <label className="sr" htmlFor="jn_s">Search the journal</label>
+          <input className="fsearch" id="jn_s" name="q" type="search" defaultValue={q} placeholder={t('jn_search', 'Search the journal')} />
+        </form>
+        <nav className="tabs" style={{ marginBottom: 0 }} aria-label="Journal categories">
+          <Link className="tab" href={href({ q })} aria-current={!cat ? 'page' : undefined}>All</Link>
+          {cats.map((c) => <Link key={c.id} className="tab" href={href({ c: c.slug, q })} aria-current={cat?.id === c.id ? 'page' : undefined}>{c.name}</Link>)}
+        </nav>
+      </PageHead>
+      <section style={{ paddingTop: 20 }}>
+        <div className="w">
+          {items.length > 0
+            ? <div className="cards">{items.map((a) => <JournalCard key={a.id} a={a} />)}</div>
+            : <p className="note" role="status">{cat && !q ? 'Articles appear here as they are published.' : 'No matching articles.'}</p>}
+          {pages > 1 && (
+            <div className="row" style={{ marginTop: 30 }}>
+              {page > 1 && <Link className="btn g s" href={href({ c: cat?.slug, q, page: page - 1 })}>Newer articles</Link>}
+              {page < pages && <Link className="btn g s" href={href({ c: cat?.slug, q, page: page + 1 })}>Older articles</Link>}
             </div>
-          ) : (
-            <>
-              {lead && <R className="mb-16 md:mb-20"><ArticleCard a={lead} large /></R>}
-              <div className="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">{grid.map((a, i) => <R key={a.id} delay={(i % 3) * 90}><ArticleCard a={a} /></R>)}</div>
-              <div className="mt-14"><Pagination page={page} pages={Math.max(1, Math.ceil(total / PER))} hrefFor={(p) => `/journal${qs({ page: p > 1 ? p : undefined, tag: sp.tag, q: sp.q })}`} /></div>
-            </>
+          )}
+          {co.instagram && (
+            <div className="box" style={{ marginTop: 40 }}>
+              <h2 className="h3">{t('jn_follow', 'Follow St. Chris')}</h2>
+              <div className="row" style={{ marginTop: 16 }}><a className="btn g s" style={{ background: 'var(--wh)' }} href={co.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
+            </div>
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

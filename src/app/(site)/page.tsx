@@ -1,367 +1,198 @@
 import Link from 'next/link';
-import { Section, RequestCta } from '@/components/blocks';
-import { ProductCard } from '@/components/catalogue';
-import { Icon } from '@/components/Icon';
-import { Photo } from '@/components/Photo';
-import { Marker, R, Band, ArticleCard, PartnerBadge } from '@/components/editorial';
-import { getCategoriesByGroup, getFeaturedProducts } from '@/server/catalogue';
-import { getFaqs } from '@/server/content';
-import { getListView } from '@/server/project-list';
+import { getT } from '@/server/lang';
 import { getSetting } from '@/server/settings';
+import { getCategories } from '@/server/catalogue';
 import { getDivisions } from '@/server/site-content';
-import { listPublished, getJournalCategories } from '@/server/journal';
-import { selectHomeFigures } from '@/lib/figures';
-import { GEEPEE } from '@/content/geepee';
+import { listPublished } from '@/server/journal';
+import { getVideos } from '@/server/videos';
+import { pageMetadata } from '@/server/seo';
+import { Pic } from '@/components/site/Pic';
+import { ScIcon } from '@/components/site/ScIcon';
+import { VideoCard } from '@/components/site/VideoCard';
+import { JournalCard } from '@/components/site/JournalCard';
 
 export const dynamic = 'force-dynamic';
 
-const STEPS = [
-  { icon: 'list', t: 'Build a list', d: 'Add products and quantities from the catalogue, or describe anything we do not list. It saves as you go.' },
-  { icon: 'mail', t: 'Send it for a quote', d: 'Add the project details and send. You get a reference number and an email straight away.' },
-  { icon: 'receipt', t: 'Get it in writing', d: 'We confirm availability, brand, price and delivery in a written quotation. Ask for changes any time.' },
-  { icon: 'check', t: 'Accept online', d: 'Accept or decline from your account, download the PDF, and reorder from past requests later.' },
+export const generateMetadata = () => pageMetadata('/', {
+  title: 'St. Chris Global Limited',
+  description: 'Building materials, bath and kitchen, interiors, sourcing and distribution in Lagos. Major distributor and strategic partner of GeePee Water Tanks.',
+});
+
+const TOOLS: [slug: string, key: string, en: string, pKey: string, p: string, icon: string][] = [
+  ['tank', 'tab_tank', 'Tank sizing', 'tank_p', 'Estimate how much storage your household or business needs.', 'drop'],
+  ['tile', 'tab_tile', 'Tile estimator', 'tile_p', 'Count tiles for a floor, with an allowance for cuts and breakages.', 'tile'],
+  ['quiz', 'tab_quiz', 'Quiz', 'qz_p', 'Five questions on building it right. Earn points for each correct answer.', 'quiz'],
+  ['plan', 'tab_plan', 'Planner', 'plan_p', 'Choose a project and tick off the steps. Your progress is saved on this device.', 'list'],
 ];
 
-const PATHS = [
-  { n: '01', t: 'Buy', d: 'Quotations, bulk and project supply, corporate procurement and trade accounts.', href: '/opportunities#buy', cta: 'Ways to buy' },
-  { n: '02', t: 'Partner', d: 'Distribution, supplier and manufacturer introductions, investment and strategic collaboration.', href: '/opportunities#partner', cta: 'Propose a partnership' },
-  { n: '03', t: 'Connect', d: 'Careers, media and speaking requests, or a plain question to the right department.', href: '/opportunities#connect', cta: 'Get in touch' },
-];
+export default async function Home() {
+  const [t, facts, cats, divisions, journal, videos] = await Promise.all([getT(), getSetting('facts'), getCategories(), getDivisions(), listPublished({ take: 3 }), getVideos()]);
+  const since = facts.find((f) => f.id === 'history-since')?.value.trim();
 
-
-const VALUE = [
-  { t: 'Everything in writing', d: 'Price, availability, brand and delivery are confirmed in a written quotation, never assumed. Accept it online and keep the PDF.' },
-  { t: 'Sourced when it is not listed', d: 'If a product is not in the catalogue, tell us. Sourcing and importation are part of what St. Chris does.' },
-  { t: 'One reference, one team', d: 'Every enquiry gets a reference number and goes to the right department. Follow it from your account.' },
-  { t: 'From manufacturer to market', d: 'Importation and structured distribution across wholesale, retail and project channels.' },
-];
-const WHO = [
-  { t: 'Contractors and developers', d: 'Building materials, plumbing and finishing for sites of every size.', photo: 'site-rebar', href: '/services/project-bulk-supply' },
-  { t: 'Project and bulk supply', d: 'Quantities, delivery and pricing agreed in writing before work starts.', photo: 'site-framing', href: '/services/project-bulk-supply' },
-  { t: 'Corporate and institutional buyers', d: 'Specifications, bills of quantities and tenders welcomed.', photo: 'executive-desk', href: '/services/corporate-procurement' },
-  { t: 'Homes and interiors', d: 'Bathrooms, kitchens and finishes, quoted like any other order.', photo: 'bathroom-stone', href: '/services/materials-quotation' },
-];
-
-export default async function HomePage() {
-  const [groups, featured, faqs, list, facts, exec, divisions, latest, jcats] = await Promise.all([getCategoriesByGroup(), getFeaturedProducts(3), getFaqs(), getListView(), getSetting('facts'), getSetting('executive'), getDivisions(), listPublished({ take: 3 }), getJournalCategories()]);
-  const categories = groups.flatMap((g) => g.categories);
-  const figures = selectHomeFigures(facts);
-  const strap = exec.strapline.split('. ').map((x) => x.replace(/\.$/, ''));
   return (
-    <>
-      {/* ── Hero: who he is, what the business is, where to go next ── */}
-      <section className="bg-white overflow-hidden">
-        <div className="container-x pt-14 md:pt-24 pb-20 md:pb-32">
-          <div className="rise"><Marker label="St. Chris Global Limited · Nigeria" /></div>
-          <div className="mt-12 md:mt-20 grid gap-16 lg:grid-cols-12 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <h1 className="hero-title rise" style={{ ['--rise-delay' as string]: '80ms' }}>
-                {strap[0]}. <span className="block">{strap[1]}.</span> <em className="block">{strap[2]}.</em>
-              </h1>
-              <p className="rise lead-sans mt-10 md:mt-12" style={{ ['--rise-delay' as string]: '220ms' }}>
-                <strong className="font-bold text-charcoal">{exec.name}</strong> leads St. Chris Global Limited: building materials, bathroom and kitchen solutions, interior finishing, procurement, importation and distribution, and the partnerships that tie them together.
-              </p>
-              <div className="rise mt-12 flex flex-wrap items-center gap-x-4 gap-y-4" style={{ ['--rise-delay' as string]: '320ms' }}>
-                <Link href="/chris-iyoha" className="btn btn-dark !min-h-[3.4rem] !px-7 text-base">Meet {exec.name} <Icon name="arrow" size={18} /></Link>
-                <Link href="/divisions" className="btn btn-outline !min-h-[3.4rem] !px-7 text-base">Our businesses</Link>
-                <Link href="/request?service=materials-quotation" className="btn btn-ghost !min-h-[3.4rem] !px-1 text-base underline underline-offset-4">Request a quotation</Link>
-              </div>
-              <div className="rise mt-12" style={{ ['--rise-delay' as string]: '420ms' }}><PartnerBadge /></div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="stage settle">
-                <div className="stage-main frame-offset is-brand"><Photo name={exec.portraitKey || 'chris-portrait'} className="aspect-[4/5]" sizes="(min-width: 1024px) 30vw, 80vw" priority /></div>
-                <div className="stage-inset"><Photo name="warehouse-pallets" className="aspect-square" sizes="(min-width: 1024px) 14vw, 38vw" /></div>
-                <div className="plate">
-                  <p className="serif text-[1.15rem] leading-tight">{exec.name}</p>
-                  <p className="mt-2 text-[.72rem] leading-snug font-semibold tracking-wide text-steel uppercase">{exec.headline.split(' | ').join(' · ')}</p>
-                </div>
+    <div className="np">
+      <section className="hero">
+        <div className="w">
+          <div className="grid">
+            <div>
+              <span className="eyebrow">St. Chris Global Limited · Lagos, Nigeria</span>
+              <h1 dangerouslySetInnerHTML={{ __html: t('hero_h1', 'The supply behind what <em>Lagos</em> builds.') }} />
+              <p className="lead">{t('hero_lead', 'Building materials, bathroom and kitchen solutions, interior finishing, sourcing and distribution, led by Chris Iyoha. Plan your job with our free toolkit, then get a written quotation.')}</p>
+              <div className="row">
+                <Link className="btn o" href="/quote">{t('cta_quote', 'Request a quotation')}</Link>
+                <Link className="btn g" href="/toolkit">{t('btn_toolkit', 'Open the toolkit')}</Link>
               </div>
             </div>
+            <div className="stack">
+              <Pic k="showroom-bath-vanity" alt="Bathroom showroom" priority sizes="(min-width: 960px) 45vw, 100vw" />
+              <span className="tag">{t('tag_group', 'Group profile')}</span>
+              <p className="cap">{t('hero_cap', 'Supply, sourcing and distribution, with a platform arm taking shape.')}</p>
+            </div>
           </div>
-          <dl className="mt-24 md:mt-36 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 border-t border-line pt-12">
-            <R className="flex flex-col-reverse"><dt className="mt-2 text-sm text-steel">areas of business</dt><dd className="stat-num !text-[clamp(1.9rem,3.3vw,2.9rem)]">{divisions.length}</dd></R>
-            <R delay={80} className="flex flex-col-reverse"><dt className="mt-2 text-sm text-steel">product categories</dt><dd className="stat-num !text-[clamp(1.9rem,3.3vw,2.9rem)]">{categories.length}</dd></R>
-            {figures.slice(0, 1).map((f) => <R key={f.id} delay={160} className="flex flex-col-reverse"><dt className="mt-2 text-sm text-steel">{f.label}{!f.verified ? ' (per public company records)' : ''}</dt><dd className="stat-num !text-[clamp(1.9rem,3.3vw,2.9rem)]">{f.value}</dd></R>)}
-            <R delay={240} className="flex flex-col-reverse"><dt className="mt-2 text-sm text-steel">major distributor and strategic partner of Africa&apos;s No. 1 water tank manufacturer</dt><dd className="stat-num !text-[clamp(1.9rem,3.3vw,2.9rem)]">GeePee</dd></R>
-          </dl>
-        </div>
-      </section>
-
-      {/* ── Strip of the six businesses ── */}
-      <section className="bg-white marquee py-9 md:py-12" aria-label="Areas of business">
-        <ul className="marquee-track">
-          {[0, 1].map((k) => divisions.map((d) => <li key={`${k}-${d.id}`} aria-hidden={k === 1 ? 'true' : undefined} className="marquee-item serif">{d.name}</li>))}
-        </ul>
-      </section>
-
-      {/* ── Strategic partnership: GeePee Water Tanks ── */}
-      <section className="bg-white section overflow-hidden">
-        <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-24 items-center">
-          <div className="lg:col-span-6 order-2 lg:order-1">
-            <R className="grid grid-cols-2 gap-4">
-              <div className="row-span-2"><Photo name="tank-black-5" className="aspect-[3/4.4]" sizes="(min-width: 1024px) 20vw, 45vw" /></div>
-              <Photo name="tank-blue" className="aspect-[4/3.1]" sizes="(min-width: 1024px) 20vw, 45vw" />
-              <Photo name="tank-black-6" className="aspect-[4/3.1]" sizes="(min-width: 1024px) 20vw, 45vw" />
-            </R>
+          <div className="facts">
+            {since && <div className="fact"><b>{since}</b><span>{t('f1', 'Business history dates back to here, per public company records')}</span></div>}
+            <div className="fact"><b>{divisions.length}</b><span>{t('f2', 'Areas of business, from materials to enterprise development')}</span></div>
+            <div className="fact"><b>{cats.length}</b><span>{t('f3', 'Product categories across building, bath, kitchen and interiors')}</span></div>
+            <div className="fact"><b>GeePee</b><span>{t('f4', "Major distributor and strategic partner of Africa's No. 1 water tank maker")}</span></div>
           </div>
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <R><Marker n="01" label="Strategic partnership" /></R>
-            <R className="mt-10"><h2>Major distributor of <em>{GEEPEE.name}</em></h2></R>
-            <R delay={60}><p className="mt-5 font-bold text-[1.05rem] text-charcoal">{GEEPEE.claim}.</p></R>
-            <R delay={100}><p className="lead-sans mt-5">St. Chris Global is a major distributor and strategic partner of {GEEPEE.name} ({GEEPEE.group}). Chris Iyoha&apos;s long-standing partnership with GeePee is built on trust, consistency and shared commercial goals, and it is how dealers, contractors, developers and households get dependable water storage.</p></R>
-            <R delay={140}>
-              <ul className="mt-12 grid gap-6 sm:grid-cols-3 text-sm">
-                {[['Major distributor', 'Wholesale, dealer and project supply'], ['Strategic partner', 'A long-term relationship, not a one-off order'], ['In writing', 'Sizes, price and delivery in your quotation']].map(([t, d]) => (
-                  <li key={t} className="border-t-2 border-brand pt-4"><p className="font-bold text-charcoal">{t}</p><p className="mt-1 text-steel leading-snug">{d}</p></li>
-                ))}
-              </ul>
-            </R>
-            <R delay={180} className="mt-12 flex flex-wrap gap-4">
-              <Link href={GEEPEE.hub} className="btn btn-dark">The GeePee partnership <Icon name="arrow" size={18} /></Link>
-              <Link href="/catalogue/water-storage-tanks" className="btn btn-outline">See the tank range</Link>
-              <Link href="/services/dealer-partnership" className="btn btn-ghost !px-1 underline underline-offset-4">Become a dealer</Link>
-            </R>
+          <div className="strip">
+            <figure className="fig"><Pic k="site-workers-rebar" alt="Site workers fixing reinforcement" sizes="(min-width: 960px) 40vw, 100vw" /><figcaption>Building materials</figcaption></figure>
+            <figure className="fig"><Pic k="bathroom-wood-slats" alt="Finished bathroom" sizes="(min-width: 960px) 30vw, 100vw" /><figcaption>Bath and kitchen</figcaption></figure>
+            <figure className="fig"><Pic k="double-vanity-mirrors" alt="Vanity with basins and mirrors" sizes="(min-width: 960px) 30vw, 100vw" /><figcaption>Interiors</figcaption></figure>
           </div>
         </div>
       </section>
 
-      {/* ── Executive introduction ── */}
-      <section className="bg-white section overflow-hidden">
-        <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-24 items-center">
-          <R className="lg:col-span-5">
-            <div className="frame-offset"><Photo name="leadership-meeting" className="aspect-[4/5]" sizes="(min-width: 1024px) 38vw, 90vw" /></div>
-            <p className="caption !mt-10">Training seasoned professionals, executives and emerging leaders is part of how {exec.name} builds.</p>
-          </R>
-          <div className="lg:col-span-7">
-            <R><Marker n="02" label="The leader" /></R>
-            <R className="mt-10"><h2>{exec.sections[0]?.title.split(' ').slice(0, -1).join(' ')} <em>{exec.sections[0]?.title.split(' ').slice(-1)}</em></h2></R>
-            <R delay={80}><p className="lead-sans mt-8">{exec.sections[0]?.body}</p></R>
-            <div className="mt-16 grid gap-12 sm:grid-cols-2">
-              {exec.sections.slice(1, 3).map((x, i) => (
-                <R key={x.id} delay={120 + i * 100}>
-                  <div className="border-t border-line pt-6">
-                    <h3 className="serif !text-[1.3rem] !leading-none">{x.title}</h3>
-                    <p className="mt-3 text-steel leading-relaxed">{x.body}</p>
-                  </div>
-                </R>
+      <section style={{ paddingTop: 40 }}>
+        <div className="w">
+          <div className="sec-h">
+            <div>
+              <span className="eyebrow">{t('what_e', 'What we do')}</span>
+              <h2 dangerouslySetInnerHTML={{ __html: t('what_h', 'Six areas of business.<br>One standard of supply.') }} />
+            </div>
+            <Link className="btn g" href="/divisions">{t('btn_alldiv', 'All divisions')}</Link>
+          </div>
+          <div className="cards">
+            {divisions.map((d, i) => (
+              <Link key={d.id} className="card" href={`/divisions#${d.slug}`}>
+                <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{d.name}</h3>
+                <p>{d.summary}</p>
+                <span className="more"><ScIcon name="arrow" size={18} /><span className="sr">Read more about {d.name}</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="w">
+          <div className="sec-h">
+            <div>
+              <span className="eyebrow">{t('tk_e', 'Free toolkit')}</span>
+              <h2>{t('tk_h', 'Plan it before you buy it.')}</h2>
+              <p className="lead" style={{ marginTop: 16 }}>{t('tk_lead', 'Size a water tank, count your tiles, test your building knowledge and follow a checklist. Earn points and badges as you go, and come back daily to keep your streak.')}</p>
+            </div>
+          </div>
+          <div className="cards">
+            {TOOLS.map(([slug, key, en, pKey, p, icon]) => (
+              <Link key={slug} className="card" href={`/toolkit/${slug}`} style={{ minHeight: 240 }}>
+                <div className="ic"><ScIcon name={icon} size={26} /></div>
+                <h3>{t(key, en)}</h3>
+                <p>{t(pKey, p)}</p>
+                <span className="more"><ScIcon name="arrow" size={18} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dark">
+        <div className="w">
+          <div className="split">
+            <div>
+              <span className="eyebrow">{t('bd_e', 'Beyond supply')}</span>
+              <h2>{t('bd_h', 'Builda is where our experience goes digital.')}</h2>
+              <p className="lead" style={{ margin: '24px 0 32px' }}>{t('bd_lead', 'St. Chris Global is a shareholder in Builda, a construction commerce platform for Lagos. It brings verified suppliers, price comparison, protected payment and delivery into one place.')}</p>
+              <div className="row"><Link className="btn o" href="/builda">{t('bd_btn', 'How Builda works')}</Link></div>
+            </div>
+            <div className="panel">
+              <h3>What Builda is built to do</h3>
+              {([['shield', 'Protected payment', 'Funds held in escrow and released as delivery is confirmed.'], ['check', 'Verified suppliers', 'Checked before they can sell, with records kept.'], ['scale', 'Clear prices', 'Compare offers on the same item before you commit.'], ['truck', 'Tracked delivery', 'From supplier to site, with confirmation at the gate.']] as const).map(([ic, b, s]) => (
+                <div className="pt" key={b}><i><ScIcon name={ic} size={22} /></i><div><b>{b}</b><span>{s}</span></div></div>
               ))}
             </div>
-            {exec.closing && <R delay={200}><p className="pullquote mt-16 max-w-xl">{exec.closing}</p></R>}
-            <R delay={260} className="mt-12 flex flex-wrap gap-4">
-              <Link href="/chris-iyoha" className="btn btn-dark">Read the executive profile <Icon name="arrow" size={18} /></Link>
-              <Link href="/leadership" className="btn btn-outline">Leadership, career &amp; opportunities</Link>
-            </R>
           </div>
         </div>
       </section>
 
-      {/* ── Divisions ── */}
-      <section className="bg-white section">
-        <div className="container-x">
-          <R><Marker n="03" label="Our businesses" /></R>
-          <div className="mt-10 md:mt-14 mb-16 md:mb-24 grid gap-8 lg:grid-cols-12 lg:gap-x-20 lg:items-end">
-            <R className="lg:col-span-7"><h2>Six areas of business, <em>one standard.</em></h2></R>
-            <R delay={100} className="lg:col-span-5"><p className="lead-sans">From what goes into the walls to what hangs on them, and the sourcing, importation and partnerships behind it. Each has its own page, its own range and its own enquiry route.</p></R>
-          </div>
-          <ul className="grid gap-x-10 gap-y-20 md:grid-cols-2 lg:grid-cols-3">
-            {divisions.map((d, i) => (
-              <li key={d.id}>
-                <R delay={(i % 3) * 100} className="h-full">
-                  <Link href={`/divisions/${d.slug}`} className="div-card group">
-                    <div className="div-photo"><Photo name={d.imageKey} className="aspect-[4/3]" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" /></div>
-                    <p className="mt-8 text-xs font-bold tracking-[.18em] text-ember">0{i + 1}</p>
-                    <h3 className="serif mt-3 text-[clamp(1.35rem,1.9vw,1.65rem)] leading-[1.15]">{d.name}</h3>
-                    <p className="mt-4 text-[#3b3e44] leading-relaxed max-w-md">{d.summary}</p>
-                    <p className="mt-auto pt-8"><span className="div-cue">Explore <Icon name="arrow" size={16} /></span></p>
-                  </Link>
-                </R>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── What working with St. Chris means ── */}
-      <section className="bg-white section">
-        <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <R><Marker n="04" label="The value" /></R>
-            <R className="mt-10"><h2>What working with St. Chris <em>means.</em></h2></R>
-            <R delay={100}><p className="lead-sans mt-8">Whether you are building one bathroom or supplying a development, you deal with a team that puts things in writing and finishes what it starts.</p></R>
-            <R delay={160} className="mt-9"><Link href="/how-it-works" className="btn btn-primary">See how a quotation works <Icon name="arrow" size={18} /></Link></R>
-          </div>
-          <ol className="lg:col-span-7 grid gap-x-14 gap-y-16 sm:grid-cols-2">
-            {VALUE.map((v, i) => (
-              <li key={v.t}>
-                <R delay={i * 90}>
-                  <div className="border-t border-line pt-8">
-                    <span className="stat-num !text-[3.2rem]" aria-hidden="true">0{i + 1}</span>
-                    <h3 className="mt-4 !text-[1.2rem]">{v.t}</h3>
-                    <p className="mt-3 text-[#3b3e44] leading-relaxed">{v.d}</p>
-                  </div>
-                </R>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ── Who we supply ── */}
-      <section className="bg-white section">
-        <div className="container-x">
-          <R><Marker n="05" label="Who we supply" /></R>
-          <div className="mt-10 md:mt-14 mb-16 md:mb-24 grid gap-8 lg:grid-cols-12 lg:gap-x-20 lg:items-end">
-            <R className="lg:col-span-7"><h2>Built for the people <em>who build.</em></h2></R>
-            <R delay={100} className="lg:col-span-5"><p className="lead-sans">From a single bathroom to a development, the route in is the same: tell us what you need, and we reply in writing.</p></R>
-          </div>
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-14 lg:grid-cols-4 lg:gap-x-10">
-            {WHO.map((w, i) => (
-              <li key={w.t}>
-                <R delay={i * 80}>
-                  <Link href={w.href} className="group ed-card">
-                    <Photo name={w.photo} className="aspect-[4/5]" sizes="(min-width: 1024px) 22vw, 46vw" />
-                    <h3 className="mt-5">{w.t}</h3>
-                    <p className="mt-2 text-sm text-steel leading-snug">{w.d}</p>
-                  </Link>
-                </R>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Insights ── */}
-      <section className="bg-white section">
-        <div className="container-x">
-          <R><Marker n="06" label="Insights" /></R>
-          <div className="mt-10 md:mt-14 mb-16 md:mb-24 grid gap-8 lg:grid-cols-12 lg:gap-x-20 lg:items-end">
-            <R className="lg:col-span-7"><h2>Ideas on leadership, <em>enterprise and partnership.</em></h2></R>
-            <R delay={100} className="lg:col-span-5"><p className="lead-sans">Writing from {exec.name} on leading people, building businesses and making partnerships last.</p><p className="mt-4"><Link href="/journal" className="link-arrow">Open the journal <Icon name="arrow" size={18} /></Link></p></R>
-          </div>
-          {latest.items.length > 0 ? (
-            <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">
-              <R className="lg:col-span-7"><ArticleCard a={latest.items[0]!} large /></R>
-              <div className="lg:col-span-5 grid gap-12">{latest.items.slice(1).map((a, i) => <R key={a.id} delay={(i + 1) * 100}><ArticleCard a={a} /></R>)}</div>
+      <section>
+        <div className="w">
+          <div className="person">
+            <div className="portrait"><Pic k="chris-iyoha" alt="Chris Iyoha" pos="50% 20%" sizes="(min-width: 960px) 40vw, 100vw" /></div>
+            <div>
+              <span className="eyebrow">{t('nav_leadership', 'Leadership')}</span>
+              <p className="quote">Visionary leadership. Enterprise growth. Lasting impact.</p>
+              <p className="lead" style={{ margin: '26px 0 30px' }}>Chris Iyoha leads St. Chris Global and builds it through long term partnerships. Alongside the business he trains and mentors executives and emerging leaders.</p>
+              <Link className="btn k" href="/leadership">Meet Chris Iyoha</Link>
             </div>
-          ) : (
-            <>
-              <ul className="grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-4">
-                {jcats.map((c, i) => (
-                  <li key={c.id} className="bg-white">
-                    <Link href={`/journal/category/${c.slug}`} className="group ed-card h-full p-7 flex flex-col min-h-[13rem]">
-                      <span className="text-xs font-bold tracking-[.18em] text-ember">0{i + 1}</span>
-                      <h3 className="mt-5 flex-1">{c.name}</h3>
-                      <p className="mt-3 text-sm text-steel leading-snug">{c.description}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-steel">Articles appear here as they are published.</p>
-            </>
-          )}
+          </div>
         </div>
       </section>
 
-      {/* ── The Materials Desk ── */}
-      <section className="bg-white section">
-        <div className="container-x grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20 items-start">
-          <div>
-            <R><Marker n="07" label="The Materials Desk" /></R>
-            <R className="mt-10"><h2>Build your list. <em>Get a written quote.</em></h2></R>
-            <R delay={100}><p className="lead mt-6">For contractors, developers, retailers and homeowners. Add what you need from the catalogue, send it, and we reply in writing.</p></R>
-            <R delay={160}>
-              <form action="/search" role="search" className="mt-8 flex max-w-xl gap-2">
-                <label htmlFor="home-q" className="sr-only">Search the catalogue</label>
-                <input id="home-q" name="q" className="input !min-h-[3.25rem] text-base" placeholder="Search the catalogue" />
-                <button type="submit" className="btn btn-dark !min-h-[3.25rem] !px-6"><Icon name="search" size={18} />Search</button>
-              </form>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Popular categories">
-                {categories.slice(0, 6).map((c) => <li key={c.id}><Link href={`/catalogue/${c.slug}`} className="chip">{c.name.split(':')[0]!.split(',')[0]}</Link></li>)}
-              </ul>
-            </R>
+      <section style={{ paddingTop: 0 }}>
+        <div className="w">
+          <div className="box split-box" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 40, alignItems: 'center', padding: 56 }}>
+            <div>
+              <span className="eyebrow">Strategic partnership</span>
+              <h2 style={{ fontSize: 'clamp(30px,3.6vw,46px)' }}>Major distributor of GeePee Water Tanks.</h2>
+              <p className="lead" style={{ marginTop: 18 }}>Africa&apos;s No. 1 water tank manufacturer. We supply dealers, contractors, developers and households, with sizes, price and delivery confirmed in writing.</p>
+            </div>
+            <div className="row" style={{ justifyContent: 'flex-end' }}>
+              <Link className="btn k" href="/geepee">The partnership</Link>
+              <Link className="btn g" href="/toolkit/tank">Size your tank</Link>
+            </div>
           </div>
-          <R delay={120}>
-            <div className="panel rule-top" aria-labelledby="desk-h">
-              <div className="flex items-center justify-between px-5 pt-5">
-                <h2 id="desk-h" className="!text-lg flex items-center gap-2"><Icon name="list" size={20} />Your project list</h2>
-                <span className="mono text-xs text-steel">{list.count} {list.count === 1 ? 'line' : 'lines'}</span>
+        </div>
+      </section>
+
+      {journal.items.length > 0 && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="w">
+            <div className="sec-h">
+              <div>
+                <span className="eyebrow">{t('nav_journal', 'Journal')}</span>
+                <h2>{t('jn_h2', 'Practical guides from the Materials Desk.')}</h2>
               </div>
-              {list.count === 0 ? (
-                <div className="p-5">
-                  <p className="text-steel">Nothing on your list yet. Pick a category and add what you need. You can come back to it later.</p>
-                  <Link href="/catalogue" className="btn btn-primary mt-5 w-full">Browse the catalogue <Icon name="arrow" size={18} /></Link>
-                </div>
-              ) : (
-                <div className="p-5">
-                  <ul className="divide-y divide-line border-y border-line">
-                    {list.lines.slice(0, 5).map((l) => <li key={l.id} className="py-2.5 flex justify-between gap-3 text-[0.95rem]"><span className="min-w-0 truncate">{l.label}</span><span className="mono flex-none text-steel">{l.quantity.toLocaleString('en-GB')} {l.unit}</span></li>)}
-                  </ul>
-                  {list.count > 5 && <p className="text-sm text-steel mt-2">and {list.count - 5} more</p>}
-                  <div className="mt-5 grid gap-2 sm:grid-cols-2"><Link href="/list" className="btn btn-outline">Edit list</Link><Link href="/request?service=materials-quotation" className="btn btn-primary">Get a quotation</Link></div>
-                </div>
-              )}
-              <p className="px-5 pb-5 text-xs text-steel border-t border-line pt-4">A list is not an order. Price and availability are confirmed in your quotation.</p>
+              <Link className="btn g" href="/journal">{t('jn_all', 'All articles')}</Link>
             </div>
-          </R>
-        </div>
-        <div className="container-x mt-28">
-          <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.t}>
-                <R delay={i * 90}>
-                  <div className="border-t-2 border-brand pt-6">
-                    <p className="mono text-sm text-ember">0{i + 1}</p>
-                    <span className="mt-3 block text-charcoal"><Icon name={s.icon} size={26} /></span>
-                    <h3 className="mt-3">{s.t}</h3>
-                    <p className="mt-2 text-steel text-[0.95rem]">{s.d}</p>
-                  </div>
-                </R>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-10"><Link href="/how-it-works" className="link-arrow">Read how quotations work <Icon name="arrow" size={18} /></Link></p>
+            <div className="cards">{journal.items.map((a) => <JournalCard key={a.id} a={a} />)}</div>
+          </div>
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="w">
+            <div className="sec-h">
+              <div>
+                <span className="eyebrow">Social media and videos</span>
+                <h2>Watch, play and earn.</h2>
+              </div>
+              <Link className="btn g" href="/media">All videos</Link>
+            </div>
+            <div className="vgrid">{videos.slice(0, 4).map((v) => <VideoCard key={v.id} v={v} />)}</div>
+          </div>
+        </section>
+      )}
+
+      <section className="cta" style={{ marginBottom: 0 }}>
+        <div className="w">
+          <h2>{t('cta_h', 'Tell us what the job needs.')}</h2>
+          <p>{t('cta_p', 'Build a project list, send it to us, and get a written quotation with price, availability and delivery.')}</p>
+          <Link className="btn w2" href="/quote">{t('cta_quote', 'Request a quotation')}</Link>
         </div>
       </section>
-
-      {featured.length > 0 && (
-        <Band n="08" marker="Products" title={<>Ready to add <em>to your list.</em></>}>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featured.map((p) => <li key={p.id}><ProductCard p={p} /></li>)}</ul>
-          <p className="mt-8 text-sm text-steel max-w-xl">Product listings grow as we confirm models and sizes with our suppliers. If you need something that is not here, <Link href="/services/source-a-product">we will source it</Link>.</p>
-        </Band>
-      )}
-
-      {/* ── Three ways in ── */}
-      <Band n="09" marker="Opportunities" tone="white" title={<>Three ways to <em>work with us.</em></>}>
-        <ul className="grid gap-px bg-line border border-line md:grid-cols-3">
-          {PATHS.map((p, i) => (
-            <li key={p.n} className="bg-white flex">
-              <R delay={i * 100} className="flex w-full">
-                <Link href={p.href} className="group ed-card w-full p-8 md:p-10 flex flex-col">
-                  <span className="mono text-sm text-ember">{p.n}</span>
-                  <h3 className="mt-6">{p.t}</h3>
-                  <p className="mt-4 text-steel flex-1">{p.d}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 font-display font-semibold text-ember">{p.cta} <Icon name="arrow" size={18} /></span>
-                </Link>
-              </R>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      {faqs.length > 0 && (
-        <Section tone="tint" eyebrow="FAQ" title="Common questions">
-          <div className="max-w-3xl divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
-              <details key={f.id} className="group py-4">
-                <summary className="cursor-pointer list-none flex justify-between gap-4 font-display font-semibold text-lg">{f.question}<span className="text-ember group-open:rotate-45 transition-transform"><Icon name="plus" /></span></summary>
-                <p className="mt-3 text-steel max-w-2xl">{f.answer}</p>
-              </details>
-            ))}
-          </div>
-        </Section>
-      )}
-      <RequestCta />
-    </>
+    </div>
   );
 }

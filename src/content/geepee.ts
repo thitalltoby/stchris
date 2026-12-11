@@ -14,6 +14,8 @@ export const GEEPEE = {
   line: "Major distributor & strategic partner of GeePee Water Tanks, Africa's No. 1 Water Tank Manufacturer",
   /** Shorter form for tight places */
   short: 'Major distributor & strategic partner of GeePee Water Tanks',
-  hub: '/partnerships/geepee',
+  hub: '/geepee',
   story: '/partnerships/geepee-tanks',
+  /** Journal slug of the partnership feature */
+  storySlug: 'geepee-tanks-partnership',
 } as const;

@@ -828,6 +828,8 @@ enum PublishStatus {
 
 model Faq {
   id        String   @id @default(cuid())
+  /// Group shown as a tab on the FAQ page
+  category  String   @default("General")
   question  String
   answer    String
   sortOrder Int      @default(0)

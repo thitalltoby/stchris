@@ -94,10 +94,10 @@ export async function deleteServiceField(user: Principal, fieldId: string) {
 
 // ─── FAQs (admin) ──────────────────────────────────────────────────
 
-export async function saveFaq(user: Principal, id: string | null, raw: { question: string; answer: string; sortOrder?: number; visible?: boolean }) {
+export async function saveFaq(user: Principal, id: string | null, raw: { category?: string; question: string; answer: string; sortOrder?: number; visible?: boolean }) {
   assertCan(user, 'content.manage');
   if (raw.question.trim().length < 5 || raw.answer.trim().length < 5) throw invalid('Write both a question and an answer.');
-  const data = { question: raw.question.trim().slice(0, 300), answer: raw.answer.trim().slice(0, 3000), sortOrder: raw.sortOrder ?? 0, visible: raw.visible ?? true };
+  const data = { category: raw.category?.trim().slice(0, 60) || 'General', question: raw.question.trim().slice(0, 300), answer: raw.answer.trim().slice(0, 3000), sortOrder: raw.sortOrder ?? 0, visible: raw.visible ?? true };
   const f = id ? await db.faq.update({ where: { id }, data }) : await db.faq.create({ data });
   await audit({ id: user.id, label: user.name }, id ? 'faq.updated' : 'faq.created', 'Faq', f.id);
 }

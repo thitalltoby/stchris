@@ -32,4 +32,26 @@ export const PHOTO_ALT: Record<string, string> = {
   'office-shelving': 'A modern office with black metal shelving, glass partitions and green chairs at a meeting table',
   'office-laptops': 'A man and a woman working on laptops in a lounge area of an office',
   'container-trailer': 'The back of a red shipping container on a trailer beside a fence, with a yellow caution sticker',
+  // 2026 design photographs
+  'bathroom-wood-slats': 'A finished bathroom with a built-in bath, a wall-hung toilet, wood slat panelling and a long mirror above a white vanity',
+  'bathroom-backlit-mirror': 'A bathroom with a floor-standing toilet, a floating white vanity and a round backlit mirror',
+  'showroom-bath-vanity': 'A bathroom showroom with a freestanding bath, a wooden double vanity with round mirrors and a cream sofa',
+  'kitchen-showroom': 'A large kitchen and bathroom showroom with rows of island units, sinks and taps under industrial lighting',
+  'vanity-gold-taps': 'A black vanity with a white ribbed basin and brushed-gold taps beneath a round light ring',
+  'chris-iyoha': 'Chris Iyoha in glasses, a black cap and a dark suit, seated at a desk in an office',
+  'office-shelving-tall': 'An office corridor with tall black metal shelving, plants and green chairs behind glass',
+  'team-meeting': 'A team meeting around a black boardroom table, with one woman standing to speak',
+  'presenter-boardroom': 'A woman in black standing to present at the head of a boardroom table with laptops',
+  'executive-office': 'A man in a suit working at a laptop at a glass desk in a bright office',
+  'bathroom-marble-vanity': 'A marble-tiled bathroom with a wooden vanity, black taps, a round mirror and a wall-hung toilet',
+  'rain-shower': 'A square chrome rain shower head with water falling, against a dark background',
+  'geepee-tank-black': 'A black ribbed vertical GeePee water storage tank',
+  'geepee-tank-blue': 'A blue ribbed vertical GeePee water storage tank',
+  'geepee-tanks-trio': 'Three GeePee ribbed vertical water tanks in black, blue and green',
+  'basin-mixer-chrome': 'A chrome three-piece basin mixer set with two handles and a spout',
+  'double-vanity-mirrors': 'Two tall oval mirrors above a wooden double vanity with two white basins',
+  'site-workers-rebar': 'Site workers in hard hats and orange vests fixing reinforcement on a building site',
 };
+
+/** Product photographs on white: shown whole (contain) rather than cropped */
+export const PRODUCT_SHOTS = new Set(['tank-black-1', 'tank-black-2', 'tank-black-3', 'tank-black-4', 'tank-black-5', 'tank-black-6', 'tank-blue', 'basin-mixer', 'geepee-tank-black', 'geepee-tank-blue', 'geepee-tanks-trio', 'basin-mixer-chrome']);

@@ -19,10 +19,10 @@ export function proxy(req: NextRequest) {
     // development: the dev server injects un-nonced style tags, and a nonce would make 'unsafe-inline' be ignored
     dev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'unsafe-inline'",
-    `img-src 'self' data: blob: ${analytics.join(' ')} ${extra.join(' ')}`.trim(),
+    `img-src 'self' data: blob: https://i.ytimg.com ${analytics.join(' ')} ${extra.join(' ')}`.trim(),
     "font-src 'self' data:",
     `connect-src 'self' ${analytics.join(' ')} ${extra.join(' ')}`.trim(),
-    "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+    "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.instagram.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",

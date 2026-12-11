@@ -87,6 +87,6 @@ export function ConsentAnalytics({ cfg }: { cfg: Cfg }) {
   );
 }
 
-export function CookieSettingsButton() {
-  return <button type="button" className="foot-link !text-[#3b3e44] hover:!text-ember hover:underline" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>Cookie settings</button>;
+export function CookieSettingsButton({ className = 'foot-link !text-[#3b3e44] hover:!text-ember hover:underline' }: { className?: string }) {
+  return <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>Cookie settings</button>;
 }
