@@ -46,8 +46,8 @@ export async function renderQuotationPdf(revisionId: string): Promise<QuotationP
   const M = 48;
   const CW = W - M * 2;
 
-  // Identity: the supplied logo (transparent PNG)
-  doc.image(path.join(process.cwd(), 'public', 'brand', 'logo.png'), M, 38, { height: 58 });
+  // Identity: the horizontal logo (transparent PNG), centred on the address block
+  doc.image(path.join(process.cwd(), 'public', 'brand', 'logo.png'), M, 44, { height: 46 });
   doc.font('Helvetica').fontSize(8.5).fillColor(STEEL).text([company.address, company.phone, company.email].filter(Boolean).join('\n'), W - M - 210, 46, { width: 210, align: 'right' });
 
   doc.moveTo(M, 112).lineTo(W - M, 112).lineWidth(1).strokeColor(BRAND).stroke();

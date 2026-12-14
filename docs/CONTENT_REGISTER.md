@@ -49,7 +49,7 @@ The profile contains no address, telephone, email, WhatsApp number or opening ho
 
 | Item | Note |
 |---|---|
-| Logo | Supplied PNGs are in `public/brand/` (full colour, reversed, emblem, app icon). A vector (SVG) master would be better for print and the quotation PDF |
+| Logo | The December 2026 PNG set is in `public/brand/`: `logo.png` (horizontal, colour), `logo-reversed.png` (for dark backgrounds), `emblem.png` (the mark) and `app-icon-512.png`; the browser and home-screen icons are `src/app/icon.png` and `apple-icon.png`. The full set (black, white, stacked, other sizes) is kept by St. Chris. A vector (SVG) master would be better for print and the quotation PDF |
 | Typography | Designed for TT Firs Neue, Uni Sans, Gotham and Noah (Neue Machina dropped at the client's request). All are commercial and **none is bundled**: buy web licences and add the files to `public/fonts/` (see the README there). Until then Montserrat (headlines) and Plus Jakarta Sans (text) are used, both open-source (SIL OFL), then the Apple/system font stack |
 | Colours | `#F96D11` (brand) and `#B4430A` (accessible text colour) were taken from the logo. Confirm against the brand guidelines |
 

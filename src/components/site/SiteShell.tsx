@@ -17,7 +17,7 @@ async function Footer({ cookieSettings }: { cookieSettings: boolean }) {
       <div className="w">
         <div className="g">
           <div>
-            <img className="lg" src="/brand/stchris-logo-dark.png" alt="St. Chris Global" width={178} height={50} />
+            <img className="lg" src="/brand/logo-reversed.png" alt="St. Chris Global" width={207} height={50} />
             <p style={{ maxWidth: 300 }}>{t('ft_desc', 'Building materials, bath and kitchen, interiors and sourcing. Shareholder in Builda.')}</p>
           </div>
           <nav aria-labelledby="ft-company">

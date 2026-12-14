@@ -44,8 +44,8 @@ export function Header() {
       <div className="w">
         <div className={`nav${open ? ' open' : ''}`}>
           <Link className="logo" href="/" aria-label="St. Chris Global home">
-            <img className="lg-l" src="/brand/stchris-logo.png" alt="St. Chris Global" width={175} height={40} />
-            <img className="lg-d" src="/brand/stchris-logo-dark.png" alt="St. Chris Global" width={142} height={40} />
+            <img className="lg-l" src="/brand/logo.png" alt="St. Chris Global" width={166} height={40} />
+            <img className="lg-d" src="/brand/logo-reversed.png" alt="St. Chris Global" width={166} height={40} />
           </Link>
           <nav aria-label="Main" id="main-nav">
             {NAV.map(([href, key, en]) => {
